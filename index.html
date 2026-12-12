@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Эвэды турэн — язык и традиции эвенков Оленька</title>
-<meta name="description" content="Школьный проект: эвенкийский язык, обычаи, песни и словарь-переводчик. Оленёкский район.">
+<meta name="description" content="Школьный проект: эвенкийский язык, обычаи, игры и словарь-переводчик. Оленёкский район.">
 <style>
   :root{
     --night:#13233f;
@@ -81,13 +81,16 @@
   .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:.88rem;font-family:inherit}
   .chip.active{background:var(--red);color:#fff;border-color:var(--red)}
 
-  /* Песни */
-  .song{margin-bottom:14px}
-  .song audio{width:100%;margin:10px 0}
-  .lyrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:.95rem}
-  .lyrics div{white-space:pre-line}
-  .lyrics .ev-t{color:var(--red)}
-  @media(max-width:520px){.lyrics{grid-template-columns:1fr}}
+  /* Слово дня и игра «Собери стойбище» */
+  .wod{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-left:6px solid var(--ochre)}
+  .wod .ev{font-size:1.8rem;font-weight:700;color:var(--red)}
+  .camp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;border-radius:var(--radius);background:linear-gradient(var(--night2) 0 40%,#dfe8f2 40%);margin-bottom:14px}
+  .spot{border:2px dashed rgba(19,35,63,.25);background:rgba(255,255,255,.6);border-radius:12px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;cursor:pointer;padding:6px}
+  .spot span{font-size:2.3rem;line-height:1.2}
+  .spot small{font-weight:700;color:var(--red);font-size:.95rem}
+  .spot:not(.done) span{filter:grayscale(1);opacity:.35}
+  .spot.done{border-style:solid;border-color:#3a9a4a;background:#fff}
+  .spot.miss{border-color:var(--red);background:#fbe9e7}
 
   /* Календарь */
   .season{border-left:6px solid var(--night2)}
@@ -120,7 +123,7 @@
     <path d="M30 46 H70" stroke="#d99a2b" stroke-width="3"/>
   </svg>
   <h1>Эвэды турэн</h1>
-  <p class="sub">«Эвенкийское слово»: язык, обычаи и песни эвенков Оленька</p>
+  <p class="sub">«Эвенкийское слово»: язык и обычаи эвенков Оленька</p>
   <p class="school">Проект ученика Семенова Эрхана, Оленёкская СОШ им. Х.М. Николаева</p>
 </header>
 <div class="ornament"></div>
@@ -130,7 +133,7 @@
   <button data-s="traditions">Традиции</button>
   <button data-s="translator">Переводчик</button>
   <button data-s="listen">Произношение</button>
-  <button data-s="songs">Песни</button>
+  <button data-s="camp">Стойбище</button>
   <button data-s="calendar">Календарь</button>
   <button data-s="quiz">Викторина</button>
   <button data-s="about">О проекте</button>
@@ -142,11 +145,15 @@
 <section id="home" class="active">
   <h2>Мэнду! Здравствуйте!</h2>
   <p>Эвенки — один из коренных народов Севера и Сибири. Наш сайт создан, чтобы сохранить и передать
-  эвенкийский язык и традиции нашего края: слова, обычаи, песни и рассказы старшего поколения.</p>
+  эвенкийский язык и традиции нашего края: слова и обычаи.</p>
+  <div class="card wod">
+    <div><div style="color:var(--muted);font-size:.85rem">Слово дня</div><div class="ev" id="wodEv"></div><div id="wodRu"></div></div>
+    <button class="say" id="wodSay" title="Послушать">🔊</button>
+  </div>
   <div class="grid" style="margin-top:18px">
     <div class="card tile" data-go="traditions"><div class="icon">🦌</div><h3>Традиции</h3><p>Оленеводство, чум, одежда, обычаи и обряды.</p></div>
     <div class="card tile" data-go="translator"><div class="icon">💬</div><h3>Переводчик</h3><p>Русско-эвенкийский словарь с произношением.</p></div>
-    <div class="card tile" data-go="songs"><div class="icon">🎵</div><h3>Песни</h3><p>Эвенкийские песни с текстом и переводом.</p></div>
+    <div class="card tile" data-go="camp"><div class="icon">⛺</div><h3>Собери стойбище</h3><p>Игра: узнавай эвенкийские слова и строй стойбище.</p></div>
     <div class="card tile" data-go="calendar"><div class="icon">☀️</div><h3>Календарь</h3><p>Праздники и жизнь по временам года.</p></div>
     <div class="card tile" data-go="quiz"><div class="icon">❓</div><h3>Викторина</h3><p>Проверь, как хорошо ты знаешь эвенкийские слова.</p></div>
   </div>
@@ -157,7 +164,6 @@
   <h2>Обычаи и традиции</h2>
   <p class="lead">Как жили и живут эвенки: уклад, верования, ремёсла.</p>
   <div class="grid" id="tradGrid"></div>
-  <div class="note">✍️ Добавьте сюда рассказы, которые вы записали у бабушек, дедушек и старожилов Оленька. Это самая ценная часть проекта.</div>
 </section>
 
 <!-- ПЕРЕВОДЧИК -->
@@ -171,7 +177,7 @@
     <div class="chips" id="cats"></div>
     <div class="result" id="res"></div>
   </div>
-  <div class="note">Словарь пока черновой. Перед конференцией сверьте слова с учителем эвенкийского языка и запишите произношение (см. «О проекте»).</div>
+  <div class="note">Словарь учебный и пополняется.</div>
 </section>
 
 <!-- ПРОИЗНОШЕНИЕ -->
@@ -182,11 +188,15 @@
   <div class="note">Записи сделаны для проекта «Эвэды турэн».</div>
 </section>
 
-<!-- ПЕСНИ -->
-<section id="songs">
-  <h2>Эвенкийские песни</h2>
-  <p class="lead">Икэн — песня. Слушайте и читайте текст с переводом.</p>
-  <div id="songList"></div>
+<!-- СТОЙБИЩЕ -->
+<section id="camp">
+  <h2>Собери стойбище</h2>
+  <p class="lead">Прочитай эвенкийское слово и нажми на нужную картинку.</p>
+  <div class="card">
+    <div class="quiz-q" id="campTask" aria-live="polite"></div>
+    <div class="camp" id="campGrid"></div>
+    <button class="btn" id="campReset">Начать заново</button>
+  </div>
 </section>
 
 <!-- КАЛЕНДАРЬ -->
@@ -215,16 +225,21 @@
     <p>Сохранить и популяризировать эвенкийский язык и культуру среди школьников через современный, удобный для телефона сайт.</p>
     <h3 style="margin-top:14px">Чем отличается наш сайт</h3>
     <ul>
-      <li>Материалы собраны в нашем районе: записи старожилов и местные слова.</li>
-      <li>Словарь-переводчик с живым произношением.</li>
-      <li>Песни с текстом на двух языках.</li>
+      <li>Сделан в Оленёкском районе и рассказывает о местном празднике тугунка.</li>
+      <li>Словарь-переводчик со звуком.</li>
+      <li>Игра «Собери стойбище» и «Слово дня».</li>
       <li>Игровая викторина для изучения слов.</li>
       <li>Работает на любом телефоне и бесплатно размещён на GitHub Pages.</li>
     </ul>
     <h3 style="margin-top:14px">Авторы</h3>
     <p>Семенов Эрхан, ученик 10 «А» класса.<br>Руководитель: Софронова Елена Аркадьевна, руководитель Центра образования цифрового и гуманитарного профилей «Точка роста».</p>
-    <h3 style="margin-top:14px">Благодарим</h3>
-    <p>Носителей языка и старожилов, которые поделились знаниями (впишите имена с их согласия).</p>
+    <h3 style="margin-top:14px">Как сделан сайт</h3>
+    <p>Код сайта написан с помощью ИИ-ассистента.</p>
+    <h3 style="margin-top:14px">Источники о празднике Бакалдын</h3>
+    <ul>
+      <li><a href="https://iengralib.ru/?page_id=48" target="_blank" rel="noopener">«Сохраняя культуру», библиотека села Иенгра</a></li>
+      <li><a href="http://yakutiakmns.org/archives/16134" target="_blank" rel="noopener">«Эвенки отметили 30-летие „Бакалдына“», Ассоциация КМНС Якутии</a></li>
+    </ul>
   </div>
 </section>
 
@@ -247,50 +262,51 @@ const DICT = [
   {ev:"ээ", ru:"да", cat:"Фразы"},
   {ev:"ачин", ru:"нет (не имеется)", cat:"Фразы"},
 
-  {ev:"эни", ru:"мама, мать", cat:"Семья"},
-  {ev:"ами", ru:"папа, отец", cat:"Семья"},
-  {ev:"бэе", ru:"человек, мужчина", cat:"Семья"},
+  {ev:"эни", ru:"мама, мать", cat:"Семья", audio:"Мама.mp3"},
+  {ev:"ами", ru:"папа, отец", cat:"Семья", audio:"Отец.mp3"},
+  {ev:"бэе", ru:"человек, мужчина", cat:"Семья", audio:"Человек .mp3"},
   {ev:"кунгакан", ru:"ребёнок", cat:"Семья"},
   {ev:"гирки", ru:"друг, товарищ", cat:"Семья"},
 
   {ev:"буга", ru:"мир, вселенная, местность", cat:"Природа"},
-  {ev:"дуннэ", ru:"земля, родина", cat:"Природа"},
+  {ev:"дуннэ", ru:"земля, родина", cat:"Природа", audio:"Земля или родина.mp3"},
   {ev:"дылача", ru:"солнце", cat:"Природа"},
   {ev:"бега", ru:"луна, месяц", cat:"Природа"},
   {ev:"осикта", ru:"звезда", cat:"Природа"},
   {ev:"бира", ru:"река", cat:"Природа"},
-  {ev:"урэ", ru:"гора", cat:"Природа"},
+  {ev:"урэ", ru:"гора", cat:"Природа", audio:"Гора.mp3"},
   {ev:"му", ru:"вода", cat:"Природа"},
-  {ev:"того", ru:"огонь", cat:"Природа"},
+  {ev:"того", ru:"огонь", cat:"Природа", audio:"Огонь.mp3"},
   {ev:"имана", ru:"снег", cat:"Природа"},
-  {ev:"эдын", ru:"ветер", cat:"Природа"},
+  {ev:"эдын", ru:"ветер", cat:"Природа", audio:"Ветер.mp3"},
   {ev:"мо", ru:"дерево", cat:"Природа"},
 
-  {ev:"орон", ru:"олень (домашний)", cat:"Животные"},
-  {ev:"токи", ru:"лось", cat:"Животные"},
+  {ev:"орон", ru:"олень (домашний)", cat:"Животные", audio:"Олень.mp3"},
+  {ev:"токи", ru:"лось", cat:"Животные", audio:"Лось.mp3"},
   {ev:"амакан", ru:"медведь (почтительно: «дедушка»)", cat:"Животные"},
-  {ev:"ниндакан", ru:"собака", cat:"Животные"},
+  {ev:"ниндакан", ru:"собака", cat:"Животные", audio:"Собака.mp3"},
   {ev:"улуки", ru:"белка", cat:"Животные"},
   {ev:"олло", ru:"рыба", cat:"Животные"},
 
-  {ev:"дю", ru:"дом, чум", cat:"Быт"},
-  {ev:"колобо", ru:"хлеб", cat:"Быт"},
-  {ev:"икэн", ru:"песня", cat:"Быт"},
+  {ev:"дю", ru:"дом, чум", cat:"Быт", audio:"Дом.mp3"},
+  {ev:"колобо", ru:"хлеб", cat:"Быт", audio:"Хлеб.mp3"},
+  {ev:"икэн", ru:"песня", cat:"Быт", audio:"Песня.mp3"},
 
   {ev:"умун", ru:"один", cat:"Числа"},
-  {ev:"дюр", ru:"два", cat:"Числа"},
+  {ev:"дюр", ru:"два", cat:"Числа", audio:"Число 2.mp3"},
   {ev:"илан", ru:"три", cat:"Числа"},
   {ev:"дыгин", ru:"четыре", cat:"Числа"},
   {ev:"тунга", ru:"пять", cat:"Числа"},
   {ev:"нюнгун", ru:"шесть", cat:"Числа"},
   {ev:"надан", ru:"семь", cat:"Числа"},
   {ev:"дяпкун", ru:"восемь", cat:"Числа"},
-  {ev:"уюн", ru:"девять", cat:"Числа"},
-  {ev:"дян", ru:"десять", cat:"Числа"},
+  {ev:"уюн", ru:"девять", cat:"Числа", audio:"Число 9.mp3"},
+  {ev:"дян", ru:"десять", cat:"Числа", audio:"Число 10.mp3"},
 ];
 
 /* ТРАДИЦИИ — дополняйте своими материалами */
 const TRADITIONS = [
+  {icon:"☀️", t:"Праздник Бакалдын", d:"«Бакалдын» значит «встреча». В начале лета встречаются роды. Гости проходят через чичипкан и очищаются дымом багульника, кормят огонь, мажут жиром столбик сэвэки и делают подношение реке."},
   {icon:"🦌", t:"Оленеводство", d:"Олень — основа жизни эвенка: транспорт, пища, одежда. Оленей берегли и почитали, у каждого было имя."},
   {icon:"⛺", t:"Чум и кочевье", d:"Эвенки кочевали вслед за оленями. Чум быстро ставили и разбирали: каркас из жердей покрывали шкурами или берестой."},
   {icon:"🔥", t:"Почитание огня", d:"Огонь — живой хозяин очага. Его «кормили» кусочками пищи, в него нельзя было бросать мусор и тыкать острым."},
@@ -301,36 +317,28 @@ const TRADITIONS = [
   {icon:"📖", t:"Сказания и нимнгакан", d:"Сказки и героические сказания передавались устно, их исполняли нараспев долгими зимними вечерами."},
 ];
 
-/* ПЕСНИ. Записи ансамбля «Аарык» с сайта МБУ «Районное управление культуры» Оленёкского района:
-   https://культура-оленек.рф/olenekskie-napevy-dolgano-evenkijskij-folklornyj-ansambl-aaryk/
-   Аудио воспроизводится с их сайта. Тексты (ev) и перевод (ru) можно вписать позже. */
-const SONGS_SOURCE = "https://культура-оленек.рф/olenekskie-napevy-dolgano-evenkijskij-folklornyj-ansambl-aaryk/";
-const SONGS = [
-  {title:"Напевы", who:"Солистка Марфа Николаевна Дмитриева, ансамбль «Аарык»",
-   audio:"https://xn----7sbqaveccthtxlc7k.xn--p1ai/wp-content/uploads/2022/09/track01.mp3", ev:"", ru:""},
-  {title:"Доҕоо Миитээ", who:"Долгано-эвенкийский фольклорный ансамбль «Аарык»",
-   audio:"https://xn----7sbqaveccthtxlc7k.xn--p1ai/wp-content/uploads/2022/09/track02.mp3", ev:"", ru:""},
-  {title:"Булчут кыыс ырыата", who:"Долгано-эвенкийский фольклорный ансамбль «Аарык»",
-   audio:"https://xn----7sbqaveccthtxlc7k.xn--p1ai/wp-content/uploads/2022/09/track03.mp3", ev:"", ru:""},
-  {title:"Атахчайдыыр оҕонньор", who:"Долгано-эвенкийский фольклорный ансамбль «Аарык»",
-   audio:"https://xn----7sbqaveccthtxlc7k.xn--p1ai/wp-content/uploads/2022/09/track04.mp3", ev:"", ru:""},
-  {title:"Маарыйа доҕорум", who:"Долгано-эвенкийский фольклорный ансамбль «Аарык»",
-   audio:"https://xn----7sbqaveccthtxlc7k.xn--p1ai/wp-content/uploads/2022/09/track05.mp3", ev:"", ru:""},
-  {title:"Морсоо оҕото", who:"Долгано-эвенкийский фольклорный ансамбль «Аарык»",
-   audio:"https://xn----7sbqaveccthtxlc7k.xn--p1ai/wp-content/uploads/2022/09/track06.mp3", ev:"", ru:""},
-  {title:"Айан суолун аргыстанан", who:"Долгано-эвенкийский фольклорный ансамбль «Аарык»",
-   audio:"https://xn----7sbqaveccthtxlc7k.xn--p1ai/wp-content/uploads/2022/09/track07.mp3", ev:"", ru:""},
-  {title:"Дьэлиҥдэлиир эбэккэм", who:"Долгано-эвенкийский фольклорный ансамбль «Аарык»",
-   audio:"https://xn----7sbqaveccthtxlc7k.xn--p1ai/wp-content/uploads/2022/09/track08.mp3", ev:"", ru:""},
-];
-
 /* ЗАПИСИ ПРОИЗНОШЕНИЯ. Сайт сам читает папку audio/ в репозитории.
    Подпись карточки = название файла (русское слово), например «Мама.mp3» -> «Мама».
    REC_EV: впишите эвенкийское слово, как оно звучит в записи (ключ = имя файла без .mp3).
    REC_TITLES: подпись для файлов с цифровыми именами (ключ = полное имя файла). */
 const REPO_API = "https://api.github.com/repos/lsofronova700-lgtm/evedy-turen/contents/audio";
 const REC_EV = {
-  // "Мама": "эни",
+  "Ветер": "эдын",
+  "Гора": "урэ",
+  "Дом": "дю",
+  "Лось": "токи",
+  "Мама": "эни",
+  "Огонь": "того",
+  "Олень": "орон",
+  "Отец": "ами",
+  "Песня": "икэн",
+  "Собака": "ниндакан",
+  "Хлеб": "колобо",
+  "Земля или родина": "дуннэ",
+  "Человек ": "бэе",
+  "Число 10": "дян",
+  "Число 2": "дюр",
+  "Число 9": "уюн",
 };
 const REC_TITLES = {
   // "24.11.2026 23.57.mp3": "Название",
@@ -368,22 +376,6 @@ $("#tradGrid").innerHTML = TRADITIONS.map(x=>
 // Календарь
 $("#calGrid").innerHTML = CALENDAR.map(x=>
   `<div class="card season ${x.cls}"><h3>${x.t}</h3><p>${x.d}</p></div>`).join("");
-
-// Песни
-$("#songList").innerHTML =
-  `<div class="card" style="margin-bottom:14px"><h3>🎶 Оленёкские напевы</h3>
-   <p>Долгано-эвенкийский фольклорный ансамбль «Аарык». Записи опубликованы на сайте
-   <a href="${SONGS_SOURCE}" target="_blank" rel="noopener">МБУ «Районное управление культуры» Оленёкского района</a>.</p></div>` +
-  SONGS.map(s=>`
-  <div class="card song">
-    <h3>🎵 ${s.title}</h3>
-    <div style="color:var(--muted);font-size:.9rem">${s.who}</div>
-    ${s.audio ? `<audio controls preload="none" src="${s.audio}"></audio>` : `<p class="note" style="margin:10px 0">Аудиозапись будет добавлена</p>`}
-    ${(s.ev||s.ru) ? `<div class="lyrics">
-      <div><b>Текст</b><br><span class="ev-t">${s.ev}</span></div>
-      <div><b>По-русски</b><br>${s.ru}</div>
-    </div>` : ``}
-  </div>`).join("");
 
 // Произношение
 function buildRecCards(files){
@@ -446,9 +438,42 @@ function render(){
 }
 $("#res").onclick = e=>{
   const a = e.target.dataset && e.target.dataset.a;
-  if(a) new Audio("audio/"+a).play().catch(()=>{});
+  if(a) new Audio("audio/"+encodeURIComponent(a)).play().catch(()=>{});
 };
 render();
+
+// Слово дня (меняется каждый день, только слова со звуком)
+const SOUND = DICT.filter(w=>w.audio);
+const play = f => new Audio("audio/"+encodeURIComponent(f)).play().catch(()=>{});
+const now = new Date();
+const wod = SOUND[Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5) % SOUND.length];
+$("#wodEv").textContent = wod.ev;
+$("#wodRu").textContent = wod.ru;
+$("#wodSay").onclick = ()=>play(wod.audio);
+
+// Игра «Собери стойбище»
+const CAMP = [["☀️","дылача"],["⛰️","урэ"],["🌲","мо"],["⛺","дю"],["🦌","орон"],["🐕","ниндакан"],["🔥","того"],["🧑","бэе"],["🐟","олло"]];
+let campQueue=[], campMiss=0;
+function campTask(){
+  $("#campTask").innerHTML = campQueue.length
+    ? `Найди: <b>${campQueue[0][1]}</b>`
+    : `Стойбище собрано! Ошибок: ${campMiss}. ${campMiss ? "Попробуй без ошибок." : "Аят!"}`;
+}
+function startCamp(){
+  campMiss=0; campQueue=shuffle(CAMP);
+  $("#campGrid").innerHTML = CAMP.map(c=>`<button class="spot" data-w="${c[1]}"><span>${c[0]}</span><small></small></button>`).join("");
+  document.querySelectorAll(".spot").forEach(b=>b.onclick=()=>{
+    if(!campQueue.length || b.classList.contains("done")) return;
+    document.querySelectorAll(".spot").forEach(x=>x.classList.remove("miss"));
+    if(b.dataset.w!==campQueue[0][1]){ campMiss++; b.classList.add("miss"); return; }
+    const w = DICT.find(x=>x.ev===b.dataset.w);
+    b.classList.add("done"); b.querySelector("small").textContent = w.ev;
+    if(w.audio) play(w.audio);
+    campQueue.shift(); campTask();
+  });
+  campTask();
+}
+$("#campReset").onclick = startCamp;
 
 // Викторина
 let quizStarted=false, qi=0, score=0, qs=[];
@@ -485,6 +510,7 @@ function ask(){
   });
 }
 $("#qNext").onclick = ask;
+startCamp();
 
 // Открыть раздел по ссылке (#translator и т.д.)
 const h = location.hash.slice(1);
