@@ -7,15 +7,15 @@
 <meta name="description" content="Школьный проект: эвенкийский язык, обычаи, игры и словарь-переводчик. Оленёкский район.">
 <style>
   :root{
-    --night:#13233f;
-    --night2:#1d3560;
-    --snow:#f7f4ee;
-    --paper:#fffdf8;
-    --red:#b8322a;
-    --ochre:#d99a2b;
+    --night:#1f2694;
+    --night2:#3f8cd2;
+    --snow:#f6f7f9;
+    --paper:#ffffff;
+    --red:#2457b8;
+    --ochre:#3f8cd2;
     --ink:#1b1b1f;
     --muted:#5d6470;
-    --line:#e4ddd0;
+    --line:#d8e2ee;
     --radius:14px;
   }
   *{box-sizing:border-box}
@@ -42,7 +42,7 @@
 
   nav{position:sticky;top:0;z-index:10;background:var(--night);display:flex;gap:4px;overflow-x:auto;padding:8px;scrollbar-width:none}
   nav::-webkit-scrollbar{display:none}
-  nav button{flex:0 0 auto;border:0;background:transparent;color:#cfd8ea;padding:10px 14px;border-radius:999px;font-size:.95rem;cursor:pointer;font-family:inherit}
+  nav button{flex:0 0 auto;border:0;background:transparent;color:#dce6fb;padding:10px 14px;border-radius:999px;font-size:.95rem;cursor:pointer;font-family:inherit}
   nav button.active{background:var(--snow);color:var(--night);font-weight:600}
 
   main{max-width:900px;margin:0 auto;padding:24px 16px 60px}
@@ -61,7 +61,7 @@
   .tile{cursor:pointer;transition:transform .15s}
   .tile:active{transform:scale(.98)}
 
-  .note{background:#fff6e3;border-left:4px solid var(--ochre);padding:12px 14px;border-radius:8px;font-size:.92rem;margin:16px 0}
+  .note{background:#eaf4fd;border-left:4px solid var(--ochre);padding:12px 14px;border-radius:8px;font-size:.92rem;margin:16px 0}
 
   /* Переводчик */
   .tr-box{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
@@ -85,12 +85,12 @@
   .wod{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-left:6px solid var(--ochre)}
   .wod .ev{font-size:1.8rem;font-weight:700;color:var(--red)}
   .camp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;border-radius:var(--radius);background:linear-gradient(var(--night2) 0 40%,#dfe8f2 40%);margin-bottom:14px}
-  .spot{border:2px dashed rgba(19,35,63,.25);background:rgba(255,255,255,.6);border-radius:12px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;cursor:pointer;padding:6px}
+  .spot{border:2px dashed rgba(31,38,148,.25);background:rgba(255,255,255,.6);border-radius:12px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;cursor:pointer;padding:6px}
   .spot span{font-size:2.3rem;line-height:1.2}
   .spot small{font-weight:700;color:var(--red);font-size:.95rem}
   .spot:not(.done) span{filter:grayscale(1);opacity:.35}
   .spot.done{border-style:solid;border-color:#3a9a4a;background:#fff}
-  .spot.miss{border-color:var(--red);background:#fbe9e7}
+  .spot.miss{border-color:#b8322a;background:#fbe9e7}
 
   /* Календарь */
   .season{border-left:6px solid var(--night2)}
@@ -103,11 +103,11 @@
   .opts{display:grid;gap:8px}
   .opt{text-align:left;padding:14px;border:2px solid var(--line);background:#fff;border-radius:10px;font-size:1.05rem;cursor:pointer;font-family:inherit}
   .opt.ok{border-color:#3a9a4a;background:#e9f7ec}
-  .opt.bad{border-color:var(--red);background:#fbe9e7}
+  .opt.bad{border-color:#b8322a;background:#fbe9e7}
   .score{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin-bottom:6px}
   .btn{display:inline-block;border:0;background:var(--red);color:#fff;padding:12px 20px;border-radius:999px;font-size:1rem;cursor:pointer;margin-top:14px;font-family:inherit}
 
-  footer{background:var(--night);color:#b9c4d8;text-align:center;padding:24px 16px;font-size:.88rem}
+  footer{background:var(--night);color:#d3dcf7;text-align:center;padding:24px 16px;font-size:.88rem}
 </style>
 </head>
 <body>
@@ -116,11 +116,11 @@
   <div class="stars"></div>
   <!-- Простой силуэт чума -->
   <svg class="chum" viewBox="0 0 100 80" aria-hidden="true">
-    <path d="M50 4 L92 76 H8 Z" fill="#f7f4ee"/>
-    <path d="M50 4 L44 0 M50 4 L56 0 M50 4 L47 -2" stroke="#f7f4ee" stroke-width="3"/>
-    <path d="M42 76 L50 52 L58 76 Z" fill="#13233f"/>
-    <path d="M22 60 H78" stroke="#b8322a" stroke-width="4"/>
-    <path d="M30 46 H70" stroke="#d99a2b" stroke-width="3"/>
+    <path d="M50 4 L92 76 H8 Z" fill="#f6f7f9"/>
+    <path d="M50 4 L44 0 M50 4 L56 0 M50 4 L47 -2" stroke="#f6f7f9" stroke-width="3"/>
+    <path d="M42 76 L50 52 L58 76 Z" fill="#1f2694"/>
+    <path d="M22 60 H78" stroke="#1f2694" stroke-width="4"/>
+    <path d="M30 46 H70" stroke="#3f8cd2" stroke-width="3"/>
   </svg>
   <h1>Эвэды турэн</h1>
   <p class="sub">«Эвенкийское слово»: язык и обычаи эвенков Оленька</p>
@@ -246,7 +246,7 @@
 </main>
 
 <div class="ornament"></div>
-<footer>Эвэды турэн © 2026 · Оленёкская СОШ им. Х.М. Николаева<br><img src="https://hits.sh/lsofronova700-lgtm.github.io/evedy-turen.svg?label=%D0%9F%D1%80%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D1%8B%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0&color=b8322a" alt="Счётчик просмотров сайта" style="margin-top:10px" onerror="this.remove()"></footer>
+<footer>Эвэды турэн © 2026 · Оленёкская СОШ им. Х.М. Николаева<br><img src="https://hits.sh/lsofronova700-lgtm.github.io/evedy-turen.svg?label=%D0%9F%D1%80%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D1%8B%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0&color=3f8cd2" alt="Счётчик просмотров сайта" style="margin-top:10px" onerror="this.remove()"></footer>
 
 <script>
 /* =========================================================
